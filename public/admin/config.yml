@@ -1,0 +1,263 @@
+# Налаштування адмінки (Sveltia CMS, сумісна з Decap CMS).
+# Вхід: https://d-almazov.github.io/vfk.ukr.education-electro/admin/
+backend:
+  name: github
+  repo: d-almazov/vfk.ukr.education-electro
+  branch: main
+  commit_messages:
+    create: "Додано: {{collection}} «{{slug}}»"
+    update: "Оновлено: {{collection}} «{{slug}}»"
+    delete: "Видалено: {{collection}} «{{slug}}»"
+    uploadMedia: "Завантажено файл «{{path}}»"
+    deleteMedia: "Видалено файл «{{path}}»"
+
+site_url: https://d-almazov.github.io/vfk.ukr.education-electro/
+display_url: https://d-almazov.github.io/vfk.ukr.education-electro/
+logo_url: https://d-almazov.github.io/vfk.ukr.education-electro/favicon.svg
+
+# Фото й документи, завантажені через адмінку
+media_folder: public/images/uploads
+public_folder: /vfk.ukr.education-electro/images/uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # ───────────────────────── Новини
+  - name: news
+    label: Новини
+    label_singular: новину
+    folder: src/content/news
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}"
+    summary: "{{date | date('DD.MM.YYYY')}} — {{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Заголовок, name: title, widget: string }
+      - { label: Дата, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false }
+      - { label: Фото (необов'язково), name: image, widget: image, required: false }
+      - label: Список подій (необов'язково)
+        name: events
+        widget: list
+        required: false
+        summary: "{{fields.day}} — {{fields.title}}"
+        fields:
+          - { label: Дата, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, required: false }
+          - { label: День тижня, name: day, widget: select, options: [Понеділок, Вівторок, Середа, Четвер, "П'ятниця", Субота, Неділя], required: false }
+          - { label: Назва події, name: title, widget: string }
+          - { label: Відповідальні, name: responsible, widget: string, required: false }
+      - { label: Текст новини, name: body, widget: markdown, required: false }
+
+  # ───────────────────────── Склад комісії
+  - name: teachers
+    label: Викладачі
+    label_singular: викладача
+    folder: src/content/teachers
+    extension: json
+    format: json
+    create: true
+    identifier_field: name
+    slug: "teacher-{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{order}}. {{name}}"
+    sortable_fields: [order, name]
+    fields:
+      - { label: ПІБ, name: name, widget: string }
+      - { label: Посада (якщо є), name: position, widget: string, required: false, hint: "Напр.: Голова циклової комісії" }
+      - { label: Фото, name: photo, widget: image, required: false, hint: "Портрет, бажано вертикальний (4:5), від 800 px. Без фото покажуться ініціали." }
+      - { label: Порядок у списку, name: order, widget: number, value_type: int, default: 10 }
+      - { label: Категорія, name: category, widget: string, required: false, hint: "Напр.: Спеціаліст вищої категорії" }
+      - { label: Освіта, name: education, widget: list, required: false, field: { label: Заклад, name: item, widget: text } }
+      - { label: Викладає дисципліни, name: disciplines, widget: list, required: false, field: { label: Дисципліна, name: item, widget: string } }
+      - label: Сайти та канали (сторінка «Навчально-методична діяльність»)
+        name: sites
+        widget: list
+        required: false
+        summary: "{{fields.title}}"
+        fields:
+          - { label: Назва, name: title, widget: string }
+          - { label: Посилання, name: url, widget: string }
+      - label: Методичні матеріали
+        name: materials
+        widget: list
+        required: false
+        summary: "{{fields.title}} ({{fields.year}})"
+        fields:
+          - { label: Назва, name: title, widget: string }
+          - { label: Рік, name: year, widget: string, required: false }
+          - { label: Файл або посилання (Google Диск), name: url, widget: file, required: false, hint: "Завантажте PDF або вставте посилання на Google Диск" }
+
+  # ───────────────────────── План роботи
+  - name: plans
+    label: План роботи (навчальні роки)
+    label_singular: навчальний рік
+    folder: src/content/plans
+    extension: json
+    format: json
+    create: true
+    identifier_field: year
+    slug: "{{fields.start_year}}"
+    summary: "{{year}} н.р."
+    sortable_fields: [start_year]
+    fields:
+      - { label: Навчальний рік, name: year, widget: string, hint: "Напр.: 2027–2028" }
+      - { label: Рік початку (для сортування), name: start_year, widget: number, value_type: int, hint: "Напр.: 2027" }
+      - label: Документи
+        name: documents
+        widget: list
+        summary: "{{fields.title}} {{fields.date}}"
+        fields:
+          - { label: Назва, name: title, widget: string, hint: "Напр.: Протокол №6" }
+          - { label: Дата (ДД.ММ.РРРР), name: date, widget: string, required: false, pattern: ['^$|^\d{2}\.\d{2}\.\d{4}$', "Формат ДД.ММ.РРРР"] }
+          - { label: Файл або посилання, name: url, widget: file, required: false, hint: "Поки файлу немає — залиште порожнім, на сайті буде «очікується»" }
+
+  # ───────────────────────── Освітня діяльність
+  - name: curriculum
+    label: Освітня діяльність (ОПП)
+    label_singular: освітню програму
+    folder: src/content/curriculum
+    extension: json
+    format: json
+    create: true
+    identifier_field: program
+    slug: "opp-{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{order}}. {{program}}"
+    sortable_fields: [order]
+    fields:
+      - { label: Назва ОПП, name: program, widget: string }
+      - { label: Порядок, name: order, widget: number, value_type: int, default: 10 }
+      - { label: Потрібне уточнення, name: needs_review, widget: boolean, default: false, hint: "Увімкніть, щоб над таблицями показувалась примітка" }
+      - { label: Текст примітки, name: note, widget: text, required: false }
+      - label: Семестри
+        name: semesters
+        widget: list
+        summary: "{{fields.course}} курс, {{fields.semester}} семестр"
+        fields:
+          - { label: Курс, name: course, widget: number, value_type: int }
+          - { label: Семестр, name: semester, widget: number, value_type: int }
+          - label: Дисципліни
+            name: items
+            widget: list
+            summary: "{{fields.discipline}} — {{fields.teacher}}"
+            fields:
+              - { label: Код (напр. ОК14), name: code, widget: string, required: false }
+              - { label: Дисципліна, name: discipline, widget: string }
+              - { label: Викладач, name: teacher, widget: string, required: false }
+
+  # ───────────────────────── Досягнення
+  - name: achievements
+    label: Досягнення
+    label_singular: досягнення
+    folder: src/content/achievements
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}"
+    summary: "{{date | date('DD.MM.YYYY')}} — {{title}}"
+    fields:
+      - { label: Назва, name: title, widget: string }
+      - { label: Дата, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false }
+      - { label: Тип, name: type, widget: select, options: [Олімпіада, Конкурс, Атестація, Публікація, Нагорода], required: false }
+      - { label: Учасники, name: participants, widget: string, required: false }
+      - { label: Фото, name: image, widget: image, required: false }
+      - { label: Скан диплома / документ, name: file, widget: file, required: false }
+      - { label: Опис, name: body, widget: markdown, required: false }
+
+  # ───────────────────────── Дослідницька діяльність
+  - name: research
+    label: Пошуково-дослідницька діяльність
+    label_singular: роботу
+    folder: src/content/research
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}"
+    summary: "{{year}} — {{title}}"
+    fields:
+      - { label: Тема, name: title, widget: string }
+      - { label: Рік, name: year, widget: string }
+      - { label: Тип, name: type, widget: select, options: [Наукова робота, Конференція, Конкурс, Гурток], required: false }
+      - { label: Студент(и), name: students, widget: string, required: false }
+      - { label: Керівник, name: supervisor, widget: string, required: false }
+      - { label: Результат, name: result, widget: string, required: false }
+      - { label: Файл або посилання, name: url, widget: file, required: false }
+      - { label: Опис, name: body, widget: markdown, required: false }
+
+  # ───────────────────────── Випускники
+  - name: alumni
+    label: Випускники
+    label_singular: випускника
+    folder: src/content/alumni
+    extension: json
+    format: json
+    create: true
+    identifier_field: name
+    slug: "alumni-{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{order}}. {{name}}"
+    sortable_fields: [order, name]
+    fields:
+      - { label: ПІБ, name: name, widget: string }
+      - { label: Фото, name: photo, widget: image, required: false }
+      - { label: Порядок у списку, name: order, widget: number, value_type: int, default: 10 }
+      - label: Освіта
+        name: education
+        widget: list
+        summary: "{{fields.year}} — {{fields.institution}}"
+        fields:
+          - { label: Рік, name: year, widget: string, required: false }
+          - { label: Заклад, name: institution, widget: string }
+          - { label: Спеціальність, name: specialty, widget: string, required: false }
+          - { label: Кваліфікація, name: qualification, widget: string, required: false }
+      - { label: Місце роботи та посада, name: work, widget: text, required: false }
+
+  # ───────────────────────── Тексти сторінок
+  - name: settings
+    label: Тексти сторінок
+    files:
+      - name: home
+        label: Головна
+        file: src/content/settings/home.json
+        format: json
+        fields:
+          - label: Епіграф
+            name: epigraph
+            widget: object
+            fields:
+              - { label: Текст (без лапок), name: text, widget: text }
+              - { label: Автор, name: author, widget: string }
+          - { label: Групове фото, name: team_photo, widget: image, required: false, hint: "Горизонтальне фото; на сайті обрізається до широкого кадру" }
+          - { label: Опис фото (для незрячих), name: team_photo_alt, widget: string, required: false }
+          - { label: Методична проблема (без лапок), name: method_problem, widget: text }
+          - { label: Виховна проблема (без лапок), name: vykhovna_problem, widget: text }
+          - { label: Основні напрямки роботи, name: directions, widget: list, field: { label: Напрямок, name: item, widget: text } }
+          - { label: Текст під напрямками, name: directions_text, widget: text }
+      - name: site
+        label: Загальні дані сайту
+        file: src/content/settings/site.json
+        format: json
+        fields:
+          - { label: Повна назва, name: title, widget: string }
+          - { label: Коротка назва, name: short_title, widget: string }
+          - { label: Коледж, name: college, widget: string }
+          - { label: Контактна пошта, name: email, widget: string, required: false }
+          - { label: Опис сайту для пошукових систем, name: description, widget: text }
+      - name: plan
+        label: План роботи — загальне
+        file: src/content/settings/plan.json
+        format: json
+        fields:
+          - { label: Заголовок сторінки, name: intro, widget: string }
+          - label: Графік взаємовідвідування
+            name: schedule
+            widget: object
+            fields:
+              - { label: Назва, name: title, widget: string }
+              - { label: Файл або посилання, name: url, widget: file, required: false }
+      - name: methodical
+        label: Навчально-методична діяльність — вступ
+        file: src/content/settings/methodical.json
+        format: json
+        fields:
+          - { label: Вступний текст, name: intro, widget: text }

@@ -1,0 +1,81 @@
+{
+  "name": "Алмазов Денис Олегович",
+  "order": 5,
+  "position": "",
+  "photo": "/images/vykladachi/Almazov_Denys.jpg",
+  "category": "Спеціаліст",
+  "education": [
+    "Технологічний університет Брно, 11.06.2019, «Мікроелектроніка та технології», програма «Електричні, електронні, комунікаційні технології та технології управління», ступінь: бакалавр.",
+    "Дніпровський національний університет імені Олеся Гончара, 31.12.2025, «Інженерія програмного забезпечення», ступінь: магістр."
+  ],
+  "disciplines": [
+    "Теорія автоматичного регулювання та автоматичні регулятори",
+    "Автоматизація технологічних процесів",
+    "Керівництво курсовими проєктами",
+    "Програмування вбудованих систем",
+    "Основи програмування та програмне забезпечення",
+    "Вступ до спеціальності",
+    "Практика на отримання робочої професії",
+    "Технологічна практика",
+    "Переддипломна практика",
+    "Керівництво дипломними проєктами"
+  ],
+  "sites": [
+    {
+      "title": "Персональний сайт",
+      "url": "https://d-almazov.github.io/"
+    },
+    {
+      "title": "YouTube-канал",
+      "url": "https://www.youtube.com/@DenysAlmazov"
+    },
+    {
+      "title": "Інтерактивні завдання з програмування",
+      "url": "https://d-almazov.github.io/python_interactive_lessons/"
+    },
+    {
+      "title": "Презентації з автоматизації технологічних процесів",
+      "url": "https://d-almazov.github.io/vytratomiry/"
+    },
+    {
+      "title": "Теорія автоматичного регулювання — основи (теорія)",
+      "url": "https://d-almazov.github.io/courses/control-fundamentals/"
+    },
+    {
+      "title": "Теорія автоматичного регулювання — практика",
+      "url": "https://d-almazov.github.io/courses/control-systems/lectures/01-matlab-basics/"
+    }
+  ],
+  "materials": [
+    {
+      "title": "Робоча програма АТП",
+      "year": "2026",
+      "url": "https://drive.google.com/file/d/1R_gYOi-bJi3iWXLPo3Y0cRJxlrPhsU6f/view"
+    },
+    {
+      "title": "Робоча програма ТАР",
+      "year": "2026",
+      "url": "https://drive.google.com/file/d/1_-OaRflseMg4cAKIjPHTXUsa786eANEL/view"
+    },
+    {
+      "title": "Силабус ТАР",
+      "year": "2026",
+      "url": "https://drive.google.com/file/d/1o1e6kaleraAPKbX-nbRg6GP1W5NAxaFF/view"
+    },
+    {
+      "title": "Силабус АТП",
+      "year": "2026",
+      "url": "https://drive.google.com/file/d/1PtMPky8wLKFyILGLrFHDqoymTRShKN9S/view"
+    },
+    {
+      "title": "Силабус «Основи програмування та програмне забезпечення»",
+      "year": "2026",
+      "url": "https://drive.google.com/file/d/14cIqg-ER2e0R0dCnwIRKErvg3VaGHoGw/view"
+    },
+    {
+      "title": "Збірник лабораторних робіт з предмета «Вступ до спеціальності»",
+      "year": "2026",
+      "url": "https://drive.google.com/file/d/1u4jXgn6AQWRkIXvFIVqNaMuxWMuRx_aW/view"
+    }
+  ]
+}

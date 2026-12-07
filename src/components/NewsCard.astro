@@ -1,0 +1,29 @@
+---
+/** Картка новини: дата/заголовок ліворуч, список подій праворуч. */
+import type { News } from '../lib/content';
+import { fmtDate } from '../lib/format';
+import { url } from '../lib/paths';
+import { routes } from '../lib/routes';
+interface Props { entry: News }
+const { entry } = Astro.props;
+const { title, date, events } = entry.data;
+const first = events[0]?.date ?? date;
+const last = events.at(-1)?.date ?? date;
+const period = events.length > 1 ? `${fmtDate(first)} — ${fmtDate(last)}` : fmtDate(date);
+---
+<article class="card split">
+  <div>
+    <p class="meta">{period}</p>
+    <h3><a href={url(routes.newsItem(entry.id))}>{title}</a></h3>
+  </div>
+  {events.length > 0 && (
+    <ul class="events">
+      {events.map((e) => (
+        <li>
+          <span class="when">{e.day}{e.date && <><br>{fmtDate(e.date).slice(0, 5)}</>}</span>
+          <span>{e.title}{e.responsible && <span class="who"> · {e.responsible}</span>}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+</article>

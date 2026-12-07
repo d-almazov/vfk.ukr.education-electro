@@ -1,0 +1,29 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import { getAchievements } from '../../lib/content';
+import { asset } from '../../lib/paths';
+import { fmtDate } from '../../lib/format';
+
+const items = await Promise.all((await getAchievements()).map(async (e) => ({ e, Body: (await render(e)).Content })));
+---
+<Base title="Наші досягнення" description="Олімпіади, конкурси, атестації, публікації та нагороди викладачів і студентів комісії.">
+  <PageHead eyebrow="Досягнення" title="Наші досягнення" />
+  <div class="wrap section">
+    {items.length === 0 && <EmptyState>Тут з'являться олімпіади, конкурси, публікації та нагороди.</EmptyState>}
+    {items.map(({ e: { data: a }, Body }) => (
+      <article class="profile">
+        {a.image ? <img class="photo" src={asset(a.image)} alt={a.title} loading="lazy"> : <p class="label">{a.type}</p>}
+        <div>
+          <p class="meta">{fmtDate(a.date)}{a.type && ` · ${a.type}`}</p>
+          <h2>{a.title}</h2>
+          {a.participants && <p class="role">Учасники: {a.participants}</p>}
+          <div class="prose"><Body /></div>
+          {a.file && <p><a href={asset(a.file)} target="_blank" rel="noopener">Диплом / документ ↗</a></p>}
+        </div>
+      </article>
+    ))}
+  </div>
+</Base>

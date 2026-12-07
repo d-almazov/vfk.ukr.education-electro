@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getPrograms } from '../../lib/content';
+
+const programs = await getPrograms();
+---
+<Base title="Освітня діяльність" description="Перелік предметів та дисциплін викладачів циклової комісії за освітньо-професійними програмами.">
+  <PageHead eyebrow="Освітня діяльність" title="Освітня діяльність" lead="Перелік предметів та дисциплін викладачів циклової комісії" />
+  <div class="wrap section">
+    <nav aria-label="Освітньо-професійні програми">
+      <ul class="docs standalone">
+        {programs.map((p) => <li><a href={`#${p.id}`}><span>ОПП «{p.data.program}»</span><span class="tag">↓</span></a></li>)}
+      </ul>
+    </nav>
+    {programs.map(({ id, data: p }) => (
+      <section class="program" id={id}>
+        <p class="label">Освітньо-професійна програма</p>
+        <h2>{p.program}</h2>
+        {p.needs_review && p.note && <p class="notice">{p.note}</p>}
+        {p.semesters.map((s) => (
+          <div class="semester">
+            <h3>{s.course} курс, {s.semester} семестр</h3>
+            <div class="table-box">
+              <table>
+                <thead><tr><th scope="col">№</th><th scope="col">Код</th><th scope="col">Дисципліна</th><th scope="col">Викладач</th></tr></thead>
+                <tbody>
+                  {s.items.map((it, i) => (
+                    <tr><td class="num">{i + 1}</td><td class="code">{it.code || '—'}</td><td>{it.discipline}</td><td>{it.teacher}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))}
+      </section>
+    ))}
+  </div>
+</Base>

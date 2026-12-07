@@ -1,0 +1,19 @@
+---
+/** Пункт списку документів/посилань. Без адреси — неактивний із позначкою «очікується». */
+import { asset, opensInNewTab } from '../lib/paths';
+interface Props { title: string; href?: string; note?: string }
+const { title, href, note } = Astro.props;
+const newTab = !!href && opensInNewTab(href);
+const kind = !href ? '' : /\.pdf$/i.test(href) ? 'PDF' : /(drive|docs)\.google\./.test(href) ? 'Google Диск' : 'Відкрити';
+---
+<li>
+  {href
+    ? <a href={asset(href)} target={newTab ? '_blank' : undefined} rel={newTab ? 'noopener' : undefined}>
+        <span>{title}{note && <span class="note"> · {note}</span>}</span>
+        <span class="tag">{kind}{newTab && <> ↗<span class="sr-only"> (у новій вкладці)</span></>}</span>
+      </a>
+    : <span class="pending">
+        <span>{title}{note && <span class="note"> · {note}</span>}</span>
+        <span class="tag">очікується</span>
+      </span>}
+</li>

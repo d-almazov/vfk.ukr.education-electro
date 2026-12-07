@@ -1,0 +1,8 @@
+---
+/** Підписаний блок у картці: «Освіта», «Категорія» тощо. */
+interface Props { label: string }
+---
+<div class="fact">
+  <h3>{Astro.props.label}</h3>
+  <slot />
+</div>

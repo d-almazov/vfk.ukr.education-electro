@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { url } from '../../lib/paths';
+import { routes } from '../../lib/routes';
+---
+<Base title="Пошук по сайту" description="Пошук по сайту циклової комісії електричних дисциплін.">
+  <PageHead eyebrow="Пошук" title="Пошук по сайту">
+    <form class="search-big" role="search" action={url(routes.search)} method="get">
+      <label class="sr-only" for="q">Пошуковий запит</label>
+      <input id="q" name="q" type="search" placeholder="Прізвище, дисципліна, протокол…" autocomplete="off">
+      <button type="submit">Шукати</button>
+    </form>
+  </PageHead>
+  <div class="wrap section search-results" data-index={url('/search-index.json')} data-base={url('')}>
+    <p class="meta" id="status" aria-live="polite"></p>
+    <ol class="results" id="results"></ol>
+  </div>
+</Base>
+
+<script>
+  import { initSearch } from '../../scripts/search';
+  initSearch();
+</script>

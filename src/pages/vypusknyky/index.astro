@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Portrait from '../../components/Portrait.astro';
+import Fact from '../../components/Fact.astro';
+import { getAlumni } from '../../lib/content';
+
+const alumni = await getAlumni();
+---
+<Base title="Наші випускники" description="Випускники циклової комісії електричних дисциплін: освіта, місце роботи та посада.">
+  <PageHead eyebrow="Випускники" title="Наші випускники" />
+  <div class="wrap section">
+    {alumni.map(({ id, data: a }) => (
+      <article class="profile profile-narrow" id={id}>
+        <Portrait src={a.photo} name={a.name} />
+        <div>
+          <h2>{a.name}</h2>
+          <div class="facts">
+            {a.education.length > 0 && (
+              <Fact label="Освіта">
+                <ul class="timeline">
+                  {a.education.map((e) => (
+                    <li>
+                      <span class="year">{e.year || '—'}</span>
+                      <span>{e.institution}{e.specialty && <>, спеціальність «{e.specialty}»</>}{e.qualification && <>, кваліфікація: {e.qualification}</>}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Fact>
+            )}
+            {a.work && <Fact label="Місце роботи та посада"><p>{a.work}</p></Fact>}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</Base>

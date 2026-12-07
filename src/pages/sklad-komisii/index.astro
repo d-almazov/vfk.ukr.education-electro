@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Portrait from '../../components/Portrait.astro';
+import Fact from '../../components/Fact.astro';
+import { getTeachers } from '../../lib/content';
+
+const teachers = await getTeachers();
+---
+<Base title="Склад комісії" description="Викладачі циклової комісії електричних дисциплін: освіта, категорія, дисципліни.">
+  <PageHead eyebrow="Циклова комісія" title="Склад комісії" />
+  <div class="wrap section">
+    {teachers.map(({ id, data: t }) => (
+      <article class="profile" id={id}>
+        <Portrait src={t.photo} name={t.name} />
+        <div>
+          <h2>{t.name}</h2>
+          {t.position && <p class="role">{t.position}</p>}
+          <div class="facts">
+            {t.education.length > 0 && (
+              <Fact label="Освіта">
+                {t.education.length > 1 ? <ol>{t.education.map((e) => <li>{e}</li>)}</ol> : <p>{t.education[0]}</p>}
+              </Fact>
+            )}
+            {t.category && <Fact label="Категорія"><p>{t.category}</p></Fact>}
+            {t.disciplines.length > 0 && (
+              <Fact label="Викладає дисципліни">
+                <ul class="cols">{t.disciplines.map((d) => <li>{d}</li>)}</ul>
+              </Fact>
+            )}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</Base>

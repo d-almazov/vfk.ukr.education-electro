@@ -1,0 +1,18 @@
+---
+import { asset, isExternal } from '../lib/utils';
+interface Props { title: string; url?: string; date?: string; }
+const { title, url: href, date } = Astro.props;
+const ext = href && (isExternal(href) || /\.(pdf|docx?|xlsx?|pptx?)$/i.test(href));
+const kind = href ? (/\.pdf$/i.test(href) ? 'PDF' : /drive\.google|docs\.google/.test(href) ? 'Google Диск' : 'Відкрити') : '';
+---
+<li>
+  {href
+    ? <a href={asset(href)} target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}>
+        <span>{title}{date && <span class="date">· {date}</span>}</span>
+        <span class="tag">{kind} ↗<span class="sr-only"> (відкривається в новій вкладці)</span></span>
+      </a>
+    : <span class="off" aria-disabled="true">
+        <span>{title}{date && <span class="date">· {date}</span>}</span>
+        <span class="tag">очікується</span>
+      </span>}
+</li>

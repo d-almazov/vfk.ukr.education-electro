@@ -1,0 +1,10 @@
+---
+/** Заголовок секції з посиланням «Усі … →» праворуч. */
+import { url } from '../lib/paths';
+interface Props { title: string; more?: { href: string; label: string } }
+const { title, more } = Astro.props;
+---
+<div class="section-head">
+  <h2>{title}</h2>
+  {more && <a class="more" href={url(more.href)}>{more.label} →</a>}
+</div>

@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import { getNews } from '../../lib/content';
+
+const news = await getNews();
+---
+<Base title="Новини циклової комісії" description="Новини, анонси та заходи циклової комісії електричних дисциплін.">
+  <PageHead eyebrow="Новини" title="Новини циклової комісії" />
+  <div class="wrap section stack">
+    {news.length === 0 && <EmptyState>Новин поки немає.</EmptyState>}
+    {news.map((n) => <NewsCard entry={n} />)}
+  </div>
+</Base>

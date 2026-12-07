@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Fact from '../../components/Fact.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import { getResearch } from '../../lib/content';
+import { asset, opensInNewTab } from '../../lib/paths';
+
+const items = await Promise.all((await getResearch()).map(async (e) => ({ e, Body: (await render(e)).Content })));
+---
+<Base title="Пошуково-дослідницька діяльність" description="Наукові роботи, конференції, конкурси та гуртки студентів під керівництвом викладачів комісії.">
+  <PageHead eyebrow="Дослідження" title="Пошуково-дослідницька діяльність" />
+  <div class="wrap section">
+    {items.length === 0 && <EmptyState>Скоро тут з'являться наукові роботи, конференції та конкурси наших студентів.</EmptyState>}
+    {items.map(({ e: { data: r }, Body }) => (
+      <article class="profile profile-meta">
+        <div>
+          <p class="label">{r.type || 'Робота'}</p>
+          <p class="meta">{r.year}</p>
+        </div>
+        <div>
+          <h2>{r.title}</h2>
+          <div class="facts facts-row">
+            {r.students && <Fact label="Студент(и)"><p>{r.students}</p></Fact>}
+            {r.supervisor && <Fact label="Керівник"><p>{r.supervisor}</p></Fact>}
+            {r.result && <Fact label="Результат"><p>{r.result}</p></Fact>}
+          </div>
+          <div class="prose"><Body /></div>
+          {r.url && <p><a href={asset(r.url)} target={opensInNewTab(r.url) ? '_blank' : undefined} rel="noopener">Відкрити матеріали ↗</a></p>}
+        </div>
+      </article>
+    ))}
+  </div>
+</Base>

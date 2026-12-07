@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Portrait from '../../components/Portrait.astro';
+import DocItem from '../../components/DocItem.astro';
+import { methodical } from '../../lib/settings';
+import { getTeachers } from '../../lib/content';
+
+const teachers = await getTeachers();
+---
+<Base title="Навчально-методична діяльність" description="Персональні освітні ресурси викладачів: авторські сайти, YouTube-канали, робочі програми та силабуси.">
+  <PageHead eyebrow="Методична робота" title="Навчально-методична діяльність" lead={methodical.intro} />
+  <div class="wrap section">
+    {teachers.map(({ id, data: t }) => (
+      <article class="profile profile-compact" id={id}>
+        <Portrait src={t.photo} name={t.name} decorative />
+        <div>
+          <h2>{t.name}</h2>
+          {t.sites.length + t.materials.length === 0
+            ? <p class="pending-note">Матеріали готуються</p>
+            : (
+              <div class="link-groups">
+                <div>
+                  <h3 class="label">Сайти</h3>
+                  {t.sites.length
+                    ? <ul class="docs">{t.sites.map((s) => <DocItem title={s.title} href={s.url} />)}</ul>
+                    : <p class="pending-note">Матеріали готуються</p>}
+                </div>
+                <div>
+                  <h3 class="label">Методична робота</h3>
+                  {t.materials.length
+                    ? <ul class="docs">{t.materials.map((m) => <DocItem title={m.title} href={m.url} note={m.year} />)}</ul>
+                    : <p class="pending-note">Матеріали готуються</p>}
+                </div>
+              </div>
+            )}
+        </div>
+      </article>
+    ))}
+  </div>
+</Base>

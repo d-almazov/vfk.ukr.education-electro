@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import DocItem from '../../components/DocItem.astro';
+import { plan } from '../../lib/settings';
+import { getPlans } from '../../lib/content';
+
+const years = await getPlans();
+---
+<Base title="План роботи" description="Плани роботи, плани засідань і протоколи циклової комісії електричних дисциплін за навчальними роками.">
+  <PageHead eyebrow="План роботи" title={plan.intro} />
+  <div class="wrap section">
+    <ul class="docs standalone">
+      <DocItem title={plan.schedule.title} href={plan.schedule.url} />
+    </ul>
+    {years.map(({ data: y }, i) => (
+      <details class="year" open={i === 0}>
+        <summary>{y.year} навчальний рік</summary>
+        <ul class="docs">
+          {y.documents.map((d) => <DocItem title={d.title} href={d.url} note={d.date} />)}
+        </ul>
+      </details>
+    ))}
+  </div>
+</Base>

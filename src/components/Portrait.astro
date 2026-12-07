@@ -1,0 +1,11 @@
+---
+/** Портрет 4:5; без фото — ініціали. decorative: ім'я вже написане поруч, тож alt порожній. */
+import { asset } from '../lib/paths';
+import { initials } from '../lib/format';
+interface Props { src?: string; name: string; decorative?: boolean }
+const { src, name, decorative = false } = Astro.props;
+const alt = decorative ? '' : name;
+---
+{src
+  ? <img class="portrait" src={asset(src)} alt={alt} loading="lazy" width="400" height="500">
+  : <div class="portrait placeholder" role={decorative ? 'presentation' : 'img'} aria-label={alt || undefined}>{initials(name)}</div>}

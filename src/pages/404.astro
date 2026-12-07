@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { url } from '../lib/paths';
+---
+<Base title="Сторінку не знайдено">
+  <PageHead eyebrow="Помилка 404" title="Сторінку не знайдено" lead="Можливо, її перенесли. Скористайтеся меню або пошуком.">
+    <p class="back"><a class="more" href={url('/')}>← На головну</a></p>
+  </PageHead>
+</Base>
