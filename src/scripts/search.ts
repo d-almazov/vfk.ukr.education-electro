@@ -15,7 +15,7 @@ export function initSearch(): void {
     const query = input.value.trim();
     const params = new URL(location.href);
     if (query) params.searchParams.set('q', query); else params.searchParams.delete('q');
-    history.replaceState(null, '', params);
+    history.replaceState(history.state, '', params); // зберігаємо стан роутера, щоб працювала кнопка «Назад»
 
     list.innerHTML = '';
     if (!query) { status.textContent = ''; return; }

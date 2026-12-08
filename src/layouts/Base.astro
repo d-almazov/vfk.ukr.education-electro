@@ -4,6 +4,7 @@ import '../styles/global.css';
 import { site } from '../lib/settings';
 import { NAV, routes } from '../lib/routes';
 import { url } from '../lib/paths';
+import { ClientRouter } from 'astro:transitions';
 
 interface Props { title: string; description?: string }
 const { title, description = site.description } = Astro.props;
@@ -29,11 +30,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <meta property="og:title" content={fullTitle}>
   <meta property="og:description" content={description}>
   <meta property="og:image" content={new URL(url('/images/team.jpg'), Astro.site)}>
+  <!-- Переходи між сторінками без перезавантаження: шапка й шрифти лишаються, змінюється лише вміст -->
+  <ClientRouter fallback="swap" />
 </head>
 <body>
   <a class="skip" href="#main">Перейти до змісту</a>
 
-  <div class="topbar">
+  <div class="topbar" transition:animate="none">
     <div class="wrap">
       <span>{site.college}</span>
       <form class="topsearch" role="search" action={url(routes.search)} method="get">
@@ -46,13 +49,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </div>
   </div>
 
-  <header class="wrap masthead">
+  <header class="wrap masthead" transition:animate="none">
     <a class="logo" href={url('/')} aria-label={`${site.title} — на головну`}>
       <img src={url('/brand/ck-ed_05_horizontal.svg')} alt={site.title} width="411" height="124">
     </a>
     <nav class="nav" aria-label="Головне меню">
       <ul>
-        {NAV.map((n) => <li><a href={url(n.href)} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+        {NAV.map((n) => <li><a href={url(n.href)} aria-current={isCurrent(n.href) ? 'page' : undefined} data-label={n.label}>{n.label}</a></li>)}
       </ul>
     </nav>
     <details class="nav-mobile">
@@ -65,11 +68,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </details>
   </header>
 
-  <main id="main">
+  <main id="main" transition:animate="fade">
     <slot />
   </main>
 
-  <footer class="footer">
+  <footer class="footer" transition:animate="none">
     <div class="wrap">
       <div class="brand">
         <img src={url('/brand/ck-ed_04_short_inv.svg')} alt="" width="40" height="48">

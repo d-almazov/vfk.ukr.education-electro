@@ -20,5 +20,6 @@ import { routes } from '../../lib/routes';
 
 <script>
   import { initSearch } from '../../scripts/search';
-  initSearch();
+  // запускається і при першому відкритті, і після переходу без перезавантаження
+  document.addEventListener('astro:page-load', initSearch);
 </script>

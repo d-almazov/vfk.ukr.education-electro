@@ -40,8 +40,8 @@ const { Content } = await render(entry);
         {a.participants && <p>{training ? '' : 'Учасники: '}{a.participants}</p>}
         <div class="ach-body"><Content /></div>
         <p class="ach-links">
-          {a.link && <a href={asset(a.link)} target="_blank" rel="noopener">{training ? 'Перевірити сертифікат' : /doi\.org/.test(a.link) ? 'Стаття за DOI' : 'Відкрити матеріали'} ↗</a>}
-          {a.file && <a href={asset(a.file)} target="_blank" rel="noopener">Документ (PDF) ↗</a>}
+          {a.link && <a href={asset(a.link)} target="_blank" rel="noopener" data-astro-prefetch="false">{training ? 'Перевірити сертифікат' : /doi\.org/.test(a.link) ? 'Стаття за DOI' : 'Відкрити матеріали'} ↗</a>}
+          {a.file && <a href={asset(a.file)} target="_blank" rel="noopener" data-astro-prefetch="false">Документ (PDF) ↗</a>}
         </p>
       </div>
     </div>

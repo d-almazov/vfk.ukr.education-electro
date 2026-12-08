@@ -38,5 +38,6 @@ const filters = ACHIEVEMENT_TYPES.filter((t) => items.some((i) => i.data.type ==
 
 <script>
   import { initAchievements } from '../../scripts/achievements';
-  initAchievements();
+  // запускається і при першому відкритті, і після переходу без перезавантаження
+  document.addEventListener('astro:page-load', initAchievements);
 </script>

@@ -36,7 +36,9 @@
 
 /* ---------- Основа ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; } /* місце під смугу прокрутки завжди зарезервоване — сторінки не зсуваються вбік */
+::view-transition-group(*) { animation-duration: .2s; } /* тривалість плавного переходу між сторінками */
+
 body { margin: 0; background: #fff; color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; }
 img { max-width: 100%; display: block; }
 a { color: var(--blue); text-decoration: none; }
@@ -69,6 +71,9 @@ p:last-child { margin-bottom: 0; }
 .nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 0; padding: 14px 0; list-style: none; }
 .nav a { color: var(--ink); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
 .nav a[aria-current='page'], .nav-mobile a[aria-current='page'] { color: var(--blue); font-weight: 600; }
+/* Ширину пункту резервуємо під жирне накреслення, щоб активний пункт не штовхав сусідів */
+.nav a { display: inline-flex; flex-direction: column; align-items: center; }
+.nav a::after { content: attr(data-label); height: 0; overflow: hidden; visibility: hidden; font-weight: 600; pointer-events: none; user-select: none; }
 .nav-mobile { display: none; width: 100%; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
 .nav-mobile summary { display: flex; justify-content: space-between; align-items: center; min-height: 44px; list-style: none; cursor: pointer; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
 .nav-mobile summary::-webkit-details-marker { display: none; }

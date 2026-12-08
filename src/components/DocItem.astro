@@ -8,7 +8,7 @@ const kind = !href ? '' : /\.pdf$/i.test(href) ? 'PDF' : /(drive|docs)\.google\.
 ---
 <li>
   {href
-    ? <a href={asset(href)} target={newTab ? '_blank' : undefined} rel={newTab ? 'noopener' : undefined}>
+    ? <a href={asset(href)} target={newTab ? '_blank' : undefined} rel={newTab ? 'noopener' : undefined} data-astro-prefetch={newTab ? 'false' : undefined}>
         <span>{title}{note && <span class="note"> · {note}</span>}</span>
         <span class="tag">{kind}{newTab && <> ↗<span class="sr-only"> (у новій вкладці)</span></>}</span>
       </a>

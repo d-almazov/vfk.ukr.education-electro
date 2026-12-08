@@ -54,5 +54,6 @@ const hasPhotos = Boolean(image) || gallery.length > 0;
 
 <script>
   import { initGallery } from '../../scripts/gallery';
-  initGallery();
+  // запускається і при першому відкритті, і після переходу без перезавантаження
+  document.addEventListener('astro:page-load', initGallery);
 </script>

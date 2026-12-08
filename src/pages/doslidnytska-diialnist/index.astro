@@ -27,7 +27,7 @@ const items = await Promise.all((await getResearch()).map(async (e) => ({ e, Bod
             {r.result && <Fact label="Результат"><p>{r.result}</p></Fact>}
           </div>
           <div class="prose"><Body /></div>
-          {r.url && <p><a href={asset(r.url)} target={opensInNewTab(r.url) ? '_blank' : undefined} rel="noopener">Відкрити матеріали ↗</a></p>}
+          {r.url && <p><a href={asset(r.url)} target={opensInNewTab(r.url) ? '_blank' : undefined} rel="noopener" data-astro-prefetch={opensInNewTab(r.url) ? 'false' : undefined}>Відкрити матеріали ↗</a></p>}
         </div>
       </article>
     ))}

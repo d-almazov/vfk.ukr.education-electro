@@ -6,4 +6,6 @@ export default defineConfig({
   site: 'https://d-almazov.github.io',
   base: '/vfk.ukr.education-electro',
   trailingSlash: 'always',
+  // сторінку підвантажуємо заздалегідь, щойно курсор наводиться на посилання
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 });
