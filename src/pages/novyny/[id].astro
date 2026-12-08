@@ -14,19 +14,13 @@ interface Props { entry: News }
 const { entry } = Astro.props;
 const { title, date, image, gallery, events } = entry.data;
 const { Content } = await render(entry);
+const hasPhotos = Boolean(image) || gallery.length > 0;
 ---
 <Base title={title} description={`${fmtDate(date)} — ${title}`}>
   <PageHead eyebrow={fmtDate(date)} title={title} />
-  <div class="wrap section article">
-    {image && <img class="cover" src={asset(image)} alt="">}
+  <div class="wrap section article" data-gallery>
+    {image && <a href={asset(image)} target="_blank" rel="noopener"><img class="cover" src={asset(image)} alt=""></a>}
     <div class="prose"><Content /></div>
-    {gallery.length > 0 && (
-      <div class="gallery">
-        {gallery.map((src) => (
-          <a href={asset(src)} target="_blank" rel="noopener"><img src={asset(src)} alt="" loading="lazy"></a>
-        ))}
-      </div>
-    )}
     {events.length > 0 && (
       <ul class="events">
         {events.map((e) => (
@@ -37,6 +31,28 @@ const { Content } = await render(entry);
         ))}
       </ul>
     )}
+    {gallery.length > 0 && (
+      <div class="gallery">
+        {gallery.map((src) => (
+          <a href={asset(src)} target="_blank" rel="noopener"><img src={asset(src)} alt="" loading="lazy"></a>
+        ))}
+      </div>
+    )}
     <p class="back"><a class="more" href={url(routes.news)}>← Усі новини</a></p>
   </div>
+
+  {hasPhotos && (
+    <dialog class="lightbox photo-lb" aria-label="Перегляд фото">
+      <button type="button" class="lb-close" aria-label="Закрити">×</button>
+      <button type="button" class="lb-prev" aria-label="Попереднє фото">‹</button>
+      <img class="lb-photo" src="" alt="">
+      <button type="button" class="lb-next" aria-label="Наступне фото">›</button>
+      <p class="lb-pos"></p>
+    </dialog>
+  )}
 </Base>
+
+<script>
+  import { initGallery } from '../../scripts/gallery';
+  initGallery();
+</script>

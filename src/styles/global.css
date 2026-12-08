@@ -219,7 +219,9 @@ td.code { color: var(--blue); }
 .article .cover { width: 100%; max-height: 560px; object-fit: cover; margin-bottom: 48px; }
 .article .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 48px; }
 .article .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%; transition: opacity .2s; }
-.article .gallery a:hover img { opacity: .85; }
+.article .gallery a:hover img, .article > a:hover .cover { opacity: .9; }
+.article > a { display: block; cursor: zoom-in; }
+.article .gallery a { cursor: zoom-in; }
 .article .back { margin-top: 56px; }
 
 /* ---------- Пошук ---------- */
@@ -285,4 +287,8 @@ td.code { color: var(--blue); }
 .lb-prev { left: 12px; top: 50%; }
 .lb-next { right: 12px; top: 50%; }
 .lb-pos { margin: 24px 0 0; color: #9cc3de; font-size: 13px; text-align: center; }
+.photo-lb { width: auto; padding: 56px 72px 24px; }
+.lb-photo { display: block; max-width: calc(100vw - 32px - 144px); max-height: calc(100vh - 32px - 120px); margin: 0 auto; object-fit: contain; cursor: pointer; }
+.lb-prev, .lb-next { transform: translateY(-50%); }
+@media (max-width: 640px) { .photo-lb { padding: 56px 8px 80px; } .lb-photo { max-width: calc(100vw - 48px); } .lb-prev, .lb-next { transform: none; } }
 @media (max-width: 640px) { .lightbox { padding: 56px 16px 80px; } .lb-prev, .lb-next { top: auto; bottom: 16px; } }
