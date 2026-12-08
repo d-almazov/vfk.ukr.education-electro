@@ -46,8 +46,8 @@ const curriculum = defineCollection({
   schema: z.object({
     program: z.string(),
     order: z.number().default(100),
-    needs_review: z.boolean().default(false),
     note: text,
+    // курс і семестр (наскрізна нумерація: 1 курс — 1–2 семестри, 2 курс — 3–4 …)
     semesters: list(z.object({
       course: z.number(),
       semester: z.number(),

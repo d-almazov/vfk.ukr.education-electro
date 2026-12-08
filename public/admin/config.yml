@@ -128,23 +128,22 @@ collections:
     fields:
       - { label: Назва ОПП, name: program, widget: string }
       - { label: Порядок, name: order, widget: number, value_type: int, default: 10 }
-      - { label: Потрібне уточнення, name: needs_review, widget: boolean, default: false, hint: "Увімкніть, щоб над таблицями показувалась примітка" }
-      - { label: Текст примітки, name: note, widget: text, required: false }
+      - { label: Примітка (необов'язково), name: note, widget: text, required: false }
       - label: Семестри
         name: semesters
         widget: list
         summary: "{{fields.course}} курс, {{fields.semester}} семестр"
         fields:
-          - { label: Курс, name: course, widget: number, value_type: int }
-          - { label: Семестр, name: semester, widget: number, value_type: int }
+          - { label: Курс, name: course, widget: number, value_type: int, min: 1, max: 4 }
+          - { label: Семестр (наскрізний номер), name: semester, widget: number, value_type: int, min: 1, max: 8, hint: "1 курс — 1 і 2, 2 курс — 3 і 4, 3 курс — 5 і 6, 4 курс — 7 і 8" }
           - label: Дисципліни
             name: items
             widget: list
             summary: "{{fields.discipline}} — {{fields.teacher}}"
             fields:
-              - { label: Код (напр. ОК14), name: code, widget: string, required: false }
+              - { label: Код (напр. ОК24), name: code, widget: string, required: false }
               - { label: Дисципліна, name: discipline, widget: string }
-              - { label: Викладач, name: teacher, widget: string, required: false }
+              - { label: Викладач(і), name: teacher, widget: string, required: false, hint: "Напр.: Ткаченко О.В. Кілька — через кому" }
 
   # ───────────────────────── Досягнення
   - name: achievements
@@ -255,6 +254,13 @@ collections:
             fields:
               - { label: Назва, name: title, widget: string }
               - { label: Файл або посилання, name: url, widget: file, required: false }
+      - name: education
+        label: Освітня діяльність — загальне
+        file: src/content/settings/education.json
+        format: json
+        fields:
+          - { label: Навчальний рік, name: year, widget: string, hint: "Напр.: 2027/2028" }
+          - { label: Вступний текст, name: intro, widget: text, required: false }
       - name: methodical
         label: Навчально-методична діяльність — вступ
         file: src/content/settings/methodical.json

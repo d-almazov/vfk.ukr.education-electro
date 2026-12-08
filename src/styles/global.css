@@ -191,9 +191,9 @@ details.year .docs { padding-bottom: 28px; }
 .semester h3 { margin-bottom: 12px; font-size: 24px; }
 .table-box { overflow-x: auto; }
 table { width: 100%; min-width: 560px; border-collapse: collapse; table-layout: fixed; font-size: 15px; }
-th:nth-child(1) { width: 44px; }
-th:nth-child(2) { width: 80px; }
-th:nth-child(4) { width: 34%; }
+table.curriculum th:nth-child(1) { width: 44px; }
+table.curriculum th:nth-child(2) { width: 92px; }
+table.curriculum th:nth-child(4) { width: 30%; }
 th, td { padding: 12px 14px 12px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
 th { border-top-color: var(--ink); color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
 td.num { color: var(--muted); }

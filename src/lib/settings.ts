@@ -8,6 +8,7 @@ import homeJson from '../content/settings/home.json';
 import siteJson from '../content/settings/site.json';
 import planJson from '../content/settings/plan.json';
 import methodicalJson from '../content/settings/methodical.json';
+import educationJson from '../content/settings/education.json';
 
 const text = z.string().nullish().transform((v) => (v ?? '').trim());
 
@@ -35,3 +36,5 @@ export const plan = z.object({
 }).parse(planJson);
 
 export const methodical = z.object({ intro: z.string() }).parse(methodicalJson);
+
+export const education = z.object({ year: z.string(), intro: text }).parse(educationJson);

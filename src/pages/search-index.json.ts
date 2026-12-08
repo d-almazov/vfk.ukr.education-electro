@@ -33,7 +33,7 @@ export const GET: APIRoute = async () => {
 
   for (const { id, data: p } of await getPrograms())
     add(`ОПП «${p.program}»`, 'Освітня діяльність', routes.program(id),
-      ...p.semesters.flatMap((s) => s.items.map((i) => `${i.code} ${i.discipline} — ${i.teacher}`)));
+      ...p.semesters.flatMap((s) => s.items.map((i) => `${s.course} курс: ${i.code} ${i.discipline} — ${i.teacher}`)));
 
   for (const n of await getNews())
     add(n.data.title, `Новини · ${fmtDate(n.data.date)}`, routes.newsItem(n.id), n.body,

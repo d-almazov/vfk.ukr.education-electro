@@ -68,6 +68,13 @@ npm run preview   # перегляд зібраного сайту
 2. У репозиторії: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. Через 1–2 хвилини сайт з'явиться за адресою вище. Кожна зміна в адмінці — це коміт, після якого сайт оновлюється автоматично.
 
+## Пошукові системи
+
+- Кожна сторінка має `<title>`, `description`, `canonical` і Open Graph (`Base.astro`).
+- Карта сайту генерується автоматично: `/sitemap.xml` (`src/pages/sitemap.xml.ts`).
+- Щоб Google швидше знайшов сайт: [Google Search Console](https://search.google.com/search-console) → «Префікс URL» → адреса сайту → підтвердження «HTML-файл» (покладіть файл `google….html` у `public/`) → «Файли Sitemap» → `sitemap.xml`.
+- Адмінка закрита від індексації (`noindex` у `public/admin/index.html`).
+
 ## Власний домен
 
 Якщо сайт переїде на власну адресу (напр. `electro.vfk.ukr.education`):
