@@ -1,0 +1,49 @@
+---
+/**
+ * Картка досягнення: мініатюра документа + підпис.
+ * У картці також лежить прихований блок .ach-detail — його показує перегляд на весь екран (scripts/achievements.ts).
+ */
+import { render } from 'astro:content';
+import type { Achievement } from '../lib/content';
+import { asset } from '../lib/paths';
+import { isTraining, kindOf } from '../lib/achievements';
+interface Props { entry: Achievement; index?: number; detail?: boolean; href?: string }
+const { entry, index, detail = true, href } = Astro.props;
+const a = entry.data;
+const training = isTraining(a.type);
+const source = training ? a.org.split(' · ')[0] : a.type;
+const meta = [source, a.date.label].filter(Boolean).join(' · ');
+const who = training ? '' : a.participants;
+const { Content } = await render(entry);
+---
+<article class="ach" data-type={a.type}>
+  <a class="ach-open" href={href ?? (a.image ? asset(a.image) : a.link || undefined)} data-index={index} aria-label={`Переглянути: ${a.title}`}>
+    <span class="ach-thumb">
+      {a.image
+        ? <img src={asset(a.image)} alt="" loading="lazy" width="600" height="450">
+        : <span class="ach-blank"><span class="ach-blank-kind">{kindOf(a.type)}</span><span class="ach-blank-org">{a.org}</span></span>}
+    </span>
+    <span class="ach-meta">{meta}</span>
+    <span class="ach-title">{a.title}</span>
+    {who && <span class="ach-who">{who}</span>}
+  </a>
+
+  {detail && (
+    <div class="ach-detail" hidden>
+      {a.image
+        ? <img class="ach-full" src={asset(a.image)} alt={a.title}>
+        : <span class="ach-blank ach-full"><span class="ach-blank-kind">{kindOf(a.type)}</span><span class="ach-blank-org">{a.org}</span></span>}
+      <div class="ach-info">
+        <p class="ach-meta">{[a.type, a.date.label].filter(Boolean).join(' · ')}</p>
+        <h2>{a.title}</h2>
+        {a.org && <p>{a.org}{a.hours && ` · ${a.hours} год`}</p>}
+        {a.participants && <p>{training ? '' : 'Учасники: '}{a.participants}</p>}
+        <div class="ach-body"><Content /></div>
+        <p class="ach-links">
+          {a.link && <a href={asset(a.link)} target="_blank" rel="noopener">{training ? 'Перевірити сертифікат' : /doi\.org/.test(a.link) ? 'Стаття за DOI' : 'Відкрити матеріали'} ↗</a>}
+          {a.file && <a href={asset(a.file)} target="_blank" rel="noopener">Документ (PDF) ↗</a>}
+        </p>
+      </div>
+    </div>
+  )}
+</article>

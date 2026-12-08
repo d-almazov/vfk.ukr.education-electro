@@ -147,21 +147,24 @@ collections:
 
   # ───────────────────────── Досягнення
   - name: achievements
-    label: Досягнення
-    label_singular: досягнення
+    label: Досягнення та підвищення кваліфікації
+    label_singular: запис
     folder: src/content/achievements
     extension: md
     format: frontmatter
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}"
-    summary: "{{date | date('DD.MM.YYYY')}} — {{title}}"
+    summary: "{{type}} — {{title}}"
     fields:
-      - { label: Назва, name: title, widget: string }
-      - { label: Дата, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false }
-      - { label: Тип, name: type, widget: select, options: [Олімпіада, Конкурс, Атестація, Публікація, Нагорода], required: false }
-      - { label: Учасники, name: participants, widget: string, required: false }
-      - { label: Фото, name: image, widget: image, required: false }
-      - { label: Скан диплома / документ, name: file, widget: file, required: false }
+      - { label: Назва, name: title, widget: string, hint: "Напр.: I місце в обласній олімпіаді з електротехніки; або назва курсу" }
+      - { label: Тип, name: type, widget: select, options: [Олімпіада, Конкурс, Публікація, Нагорода, Атестація, Підвищення кваліфікації] }
+      - { label: Дата, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, required: false }
+      - { label: Учасники, name: participants, widget: string, required: false, hint: "ПІБ студентів (з групою) або викладача" }
+      - { label: Організатор / платформа, name: org, widget: string, required: false, hint: "Напр.: MathWorks · Coursera" }
+      - { label: Обсяг, годин, name: hours, widget: number, value_type: int, required: false }
+      - { label: Скан або фото документа, name: image, widget: image, required: false, hint: "JPG; бажано до 1–2 МБ" }
+      - { label: Документ (PDF), name: file, widget: file, required: false }
+      - { label: Посилання (перевірка сертифіката або матеріали), name: link, widget: string, required: false }
       - { label: Опис, name: body, widget: markdown, required: false }
 
   # ───────────────────────── Дослідницька діяльність

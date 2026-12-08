@@ -40,7 +40,7 @@ export const GET: APIRoute = async () => {
       ...n.data.events.map((e) => `${e.day} ${fmtDate(e.date)} ${e.title} ${e.responsible}`));
 
   for (const a of await getAchievements())
-    add(a.data.title, `Досягнення · ${fmtDate(a.data.date)}`, routes.achievements, a.data.type, a.data.participants, a.body);
+    add(a.data.title, `Досягнення · ${a.data.date.label}`, routes.achievements, a.data.type, a.data.org, a.data.participants, a.body);
 
   for (const r of await getResearch())
     add(r.data.title, `Дослідження · ${r.data.year}`, routes.research,

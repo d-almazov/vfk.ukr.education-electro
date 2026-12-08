@@ -5,6 +5,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { fmtDate } from './lib/format';
 
 // Адмінка може записати порожній рядок, null або взагалі пропустити поле — зводимо все до простих значень.
 const text = z.string().nullish().transform((v) => (v ?? '').trim());
@@ -12,6 +13,17 @@ const textOrNumber = z.union([z.string(), z.number()]).nullish().transform((v) =
 const list = <T extends z.ZodType>(item: T) => z.array(item).nullish().transform((v) => v ?? []);
 const optionalDate = z.preprocess((v) => (v === '' ? null : v), z.coerce.date().nullish());
 const link = z.object({ title: z.string(), url: text });
+
+/** Дата повністю (2026-06-29), лише рік (2026) або порожньо → { sort, label } для сортування й показу. */
+const flexibleDate = z.union([z.date(), z.string(), z.number()]).nullish().transform((v) => {
+  if (v == null || v === '') return { sort: 0, label: '' };
+  if (typeof v === 'number' || /^\d{4}$/.test(String(v).trim())) {
+    const year = Number(v);
+    return { sort: Date.UTC(year, 11, 31), label: String(year) };
+  }
+  const d = v instanceof Date ? v : new Date(v);
+  return Number.isNaN(d.getTime()) ? { sort: 0, label: String(v) } : { sort: d.getTime(), label: fmtDate(d) };
+});
 
 const json = (dir: string) => glob({ pattern: '**/*.json', base: `./src/content/${dir}` });
 const markdown = (dir: string) => glob({ pattern: '**/*.md', base: `./src/content/${dir}` });
@@ -70,11 +82,14 @@ const achievements = defineCollection({
   loader: markdown('achievements'),
   schema: z.object({
     title: z.string(),
-    date: z.coerce.date(),
+    date: flexibleDate,
     type: text,
     participants: text,
-    image: text,
-    file: text,
+    org: text, // організатор / платформа
+    hours: textOrNumber,
+    image: text, // скан або фото документа
+    file: text, // PDF документа
+    link: text, // сторінка перевірки сертифіката або матеріали
   }),
 });
 

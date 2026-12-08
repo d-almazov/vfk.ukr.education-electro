@@ -1,29 +1,42 @@
 ---
-import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import EmptyState from '../../components/EmptyState.astro';
+import AchievementCard from '../../components/AchievementCard.astro';
 import { getAchievements } from '../../lib/content';
-import { asset } from '../../lib/paths';
-import { fmtDate } from '../../lib/format';
+import { ACHIEVEMENT_TYPES } from '../../lib/achievements';
 
-const items = await Promise.all((await getAchievements()).map(async (e) => ({ e, Body: (await render(e)).Content })));
+const items = await getAchievements();
+const filters = ACHIEVEMENT_TYPES.filter((t) => items.some((i) => i.data.type === t.value));
 ---
-<Base title="Наші досягнення" description="Олімпіади, конкурси, атестації, публікації та нагороди викладачів і студентів комісії.">
-  <PageHead eyebrow="Досягнення" title="Наші досягнення" />
-  <div class="wrap section">
+<Base title="Наші досягнення" description="Олімпіади, конкурси, публікації, нагороди та підвищення кваліфікації викладачів і студентів комісії.">
+  <PageHead eyebrow="Досягнення" title="Наші досягнення" lead="Олімпіади, конкурси, публікації, нагороди та підвищення кваліфікації викладачів і студентів циклової комісії." />
+  <div class="wrap section ach-page">
     {items.length === 0 && <EmptyState>Тут з'являться олімпіади, конкурси, публікації та нагороди.</EmptyState>}
-    {items.map(({ e: { data: a }, Body }) => (
-      <article class="profile">
-        {a.image ? <img class="photo" src={asset(a.image)} alt={a.title} loading="lazy"> : <p class="label">{a.type}</p>}
-        <div>
-          <p class="meta">{fmtDate(a.date)}{a.type && ` · ${a.type}`}</p>
-          <h2>{a.title}</h2>
-          {a.participants && <p class="role">Учасники: {a.participants}</p>}
-          <div class="prose"><Body /></div>
-          {a.file && <p><a href={asset(a.file)} target="_blank" rel="noopener">Диплом / документ ↗</a></p>}
+    {items.length > 0 && (
+      <>
+        <div class="ach-filters" role="group" aria-label="Фільтр за типом" hidden>
+          <button type="button" data-filter="" aria-pressed="true">Усі</button>
+          {filters.map((t) => <button type="button" data-filter={t.value} aria-pressed="false">{t.filter}</button>)}
         </div>
-      </article>
-    ))}
+        <p class="meta ach-count" aria-live="polite">Записів: {items.length}</p>
+        <div class="ach-grid">
+          {items.map((entry, i) => <AchievementCard entry={entry} index={i} />)}
+        </div>
+      </>
+    )}
   </div>
+
+  <dialog class="lightbox" aria-label="Перегляд документа">
+    <button type="button" class="lb-close" aria-label="Закрити">×</button>
+    <button type="button" class="lb-prev" aria-label="Попередній">‹</button>
+    <div class="lb-content"></div>
+    <button type="button" class="lb-next" aria-label="Наступний">›</button>
+    <p class="lb-pos"></p>
+  </dialog>
 </Base>
+
+<script>
+  import { initAchievements } from '../../scripts/achievements';
+  initAchievements();
+</script>
