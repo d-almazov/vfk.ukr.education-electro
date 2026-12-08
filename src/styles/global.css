@@ -212,7 +212,14 @@ td.code { color: var(--blue); }
 .events .when { flex: none; width: 112px; color: var(--blue); }
 .events .who { color: var(--muted); }
 .article .prose, .article .events { max-width: 860px; margin-inline: auto; }
+.card .excerpt { margin-top: 16px; color: var(--muted); line-height: 1.6; }
+.card .excerpt + p { margin-top: 16px; }
+.news-photo { display: block; }
+.news-photo img { width: 100%; aspect-ratio: 4 / 3; max-height: 380px; object-fit: cover; }
 .article .cover { width: 100%; max-height: 560px; object-fit: cover; margin-bottom: 48px; }
+.article .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 48px; }
+.article .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%; transition: opacity .2s; }
+.article .gallery a:hover img { opacity: .85; }
 .article .back { margin-top: 56px; }
 
 /* ---------- Пошук ---------- */

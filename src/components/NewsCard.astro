@@ -1,12 +1,13 @@
 ---
-/** Картка новини: дата/заголовок ліворуч, список подій праворуч. */
+/** Картка новини: дата/заголовок (і анонс) ліворуч; праворуч — список подій або фото. */
 import type { News } from '../lib/content';
 import { fmtDate } from '../lib/format';
-import { url } from '../lib/paths';
+import { asset, url } from '../lib/paths';
 import { routes } from '../lib/routes';
 interface Props { entry: News }
 const { entry } = Astro.props;
-const { title, date, events } = entry.data;
+const { title, date, image, excerpt, events } = entry.data;
+const href = url(routes.newsItem(entry.id));
 const first = events[0]?.date ?? date;
 const last = events.at(-1)?.date ?? date;
 const period = events.length > 1 ? `${fmtDate(first)} — ${fmtDate(last)}` : fmtDate(date);
@@ -14,9 +15,11 @@ const period = events.length > 1 ? `${fmtDate(first)} — ${fmtDate(last)}` : fm
 <article class="card split">
   <div>
     <p class="meta">{period}</p>
-    <h3><a href={url(routes.newsItem(entry.id))}>{title}</a></h3>
+    <h3><a href={href}>{title}</a></h3>
+    {excerpt && <p class="excerpt">{excerpt}</p>}
+    {excerpt && <p><a class="more" href={href}>Читати далі →</a></p>}
   </div>
-  {events.length > 0 && (
+  {events.length > 0 ? (
     <ul class="events">
       {events.map((e) => (
         <li>
@@ -25,5 +28,9 @@ const period = events.length > 1 ? `${fmtDate(first)} — ${fmtDate(last)}` : fm
         </li>
       ))}
     </ul>
+  ) : image && (
+    <a class="news-photo" href={href} tabindex="-1" aria-hidden="true">
+      <img src={asset(image)} alt="" loading="lazy">
+    </a>
   )}
 </article>

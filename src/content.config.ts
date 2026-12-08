@@ -74,6 +74,8 @@ const news = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     image: text,
+    excerpt: text, // короткий анонс для картки в списку
+    gallery: list(z.string()), // додаткові фото під текстом
     events: list(z.object({ date: optionalDate, day: text, title: z.string(), responsible: text })),
   }),
 });

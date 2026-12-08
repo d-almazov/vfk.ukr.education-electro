@@ -39,6 +39,8 @@ collections:
       - { label: Заголовок, name: title, widget: string }
       - { label: Дата, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false }
       - { label: Фото (необов'язково), name: image, widget: image, required: false }
+      - { label: Короткий анонс для картки (необов'язково), name: excerpt, widget: text, required: false }
+      - { label: Ще фото (необов'язково), name: gallery, widget: image, multiple: true, required: false }
       - label: Список подій (необов'язково)
         name: events
         widget: list
