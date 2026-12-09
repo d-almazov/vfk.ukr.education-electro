@@ -149,6 +149,11 @@ main { padding-bottom: var(--gap-section); }
 .profile-meta { --aside: 200px; }
 .profile-meta .prose { margin-top: 28px; }
 .profile-meta .prose + p { margin-top: 16px; }
+.doc-thumbs { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+.doc-thumbs a { display: block; width: 200px; padding: 8px; border: 1px solid var(--line); background: var(--soft); cursor: zoom-in; }
+.doc-thumbs a:hover { border-color: var(--blue); }
+.doc-thumbs img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+@media (max-width: 640px) { .doc-thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .doc-thumbs a { width: auto; } }
 .profile-compact { --aside: 96px; gap: 32px; padding-block: 40px; }
 .profile h2 { font-size: clamp(30px, 3.2vw, 40px); }
 .profile-compact h2 { font-size: clamp(26px, 2.8vw, 34px); }

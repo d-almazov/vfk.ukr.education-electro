@@ -5,7 +5,9 @@ type: "Конкурс"
 students: "Коваленко Матвій"
 supervisor: "Ткаченко О.В."
 result: "Учасник обласного конкурсу-захисту, подяка керівнику"
-url: "/files/dosiahnennia/kamianske-konkurs-ndr-kovalenko-tkachenko.pdf"
+images:
+  - "/images/dosiahnennia/kamianske-konkurs-ndr-kovalenko.jpg"
+  - "/images/dosiahnennia/kamianske-konkurs-ndr-podiaka-tkachenko.jpg"
 ---
 
 **Напрям конкурсу:** «Практичні аспекти використання відновлювальних джерел енергії».

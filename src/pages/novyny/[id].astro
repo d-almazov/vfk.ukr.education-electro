@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
+import PhotoViewer from '../../components/PhotoViewer.astro';
 import { getNews, type News } from '../../lib/content';
 import { asset, url } from '../../lib/paths';
 import { fmtDate } from '../../lib/format';
@@ -41,19 +42,6 @@ const hasPhotos = Boolean(image) || gallery.length > 0;
     <p class="back"><a class="more" href={url(routes.news)}>← Усі новини</a></p>
   </div>
 
-  {hasPhotos && (
-    <dialog class="lightbox photo-lb" aria-label="Перегляд фото">
-      <button type="button" class="lb-close" aria-label="Закрити">×</button>
-      <button type="button" class="lb-prev" aria-label="Попереднє фото">‹</button>
-      <img class="lb-photo" src="" alt="">
-      <button type="button" class="lb-next" aria-label="Наступне фото">›</button>
-      <p class="lb-pos"></p>
-    </dialog>
-  )}
+  {hasPhotos && <PhotoViewer />}
 </Base>
 
-<script>
-  import { initGallery } from '../../scripts/gallery';
-  // запускається і при першому відкритті, і після переходу без перезавантаження
-  document.addEventListener('astro:page-load', initGallery);
-</script>

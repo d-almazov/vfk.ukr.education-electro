@@ -187,6 +187,7 @@ collections:
       - { label: Керівник, name: supervisor, widget: string, required: false }
       - { label: Результат, name: result, widget: string, required: false }
       - { label: Файл або посилання, name: url, widget: file, required: false }
+      - { label: Скани або фото (відкриваються каруселлю), name: images, widget: image, multiple: true, required: false }
       - { label: Опис, name: body, widget: markdown, required: false }
 
   # ───────────────────────── Випускники

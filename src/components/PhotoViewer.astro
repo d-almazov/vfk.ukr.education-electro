@@ -1,0 +1,16 @@
+---
+/** Вікно перегляду зображень каруселлю. Мініатюри позначаються контейнером з атрибутом data-gallery. */
+---
+<dialog class="lightbox photo-lb" aria-label="Перегляд зображення">
+  <button type="button" class="lb-close" aria-label="Закрити">×</button>
+  <button type="button" class="lb-prev" aria-label="Попереднє">‹</button>
+  <img class="lb-photo" src="" alt="">
+  <button type="button" class="lb-next" aria-label="Наступне">›</button>
+  <p class="lb-pos"></p>
+</dialog>
+
+<script>
+  import { initGallery } from '../scripts/gallery';
+  // запускається і при першому відкритті, і після переходу без перезавантаження
+  document.addEventListener('astro:page-load', initGallery);
+</script>

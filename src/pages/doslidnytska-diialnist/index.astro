@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Fact from '../../components/Fact.astro';
 import EmptyState from '../../components/EmptyState.astro';
+import PhotoViewer from '../../components/PhotoViewer.astro';
 import { getResearch } from '../../lib/content';
 import { asset, opensInNewTab } from '../../lib/paths';
 
@@ -27,9 +28,17 @@ const items = await Promise.all((await getResearch()).map(async (e) => ({ e, Bod
             {r.result && <Fact label="Результат"><p>{r.result}</p></Fact>}
           </div>
           <div class="prose"><Body /></div>
+          {r.images.length > 0 && (
+            <div class="doc-thumbs" data-gallery>
+              {r.images.map((src) => (
+                <a href={asset(src)} target="_blank" rel="noopener"><img src={asset(src)} alt="" loading="lazy"></a>
+              ))}
+            </div>
+          )}
           {r.url && <p><a href={asset(r.url)} target={opensInNewTab(r.url) ? '_blank' : undefined} rel="noopener" data-astro-prefetch={opensInNewTab(r.url) ? 'false' : undefined}>Відкрити матеріали ↗</a></p>}
         </div>
       </article>
     ))}
   </div>
+  {items.some(({ e }) => e.data.images.length > 0) && <PhotoViewer />}
 </Base>

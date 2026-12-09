@@ -105,6 +105,7 @@ const research = defineCollection({
     supervisor: text,
     result: text,
     url: text,
+    images: list(z.string()), // скани/фото: відкриваються каруселлю
   }),
 });
 
