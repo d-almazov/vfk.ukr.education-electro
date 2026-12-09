@@ -3,6 +3,8 @@
  * (стрілки на екрані, ← → на клавіатурі, свайп на телефоні).
  * Без JavaScript кожне фото просто відкривається окремо в новій вкладці.
  */
+import { onSwipe } from './swipe';
+
 export function initGallery(): void {
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-gallery] a:has(> img)')];
   const dialog = document.querySelector<HTMLDialogElement>('dialog.photo-lb');
@@ -37,12 +39,5 @@ export function initGallery(): void {
     if (ev.key === 'ArrowLeft') show(current - 1);
     if (ev.key === 'ArrowRight') show(current + 1);
   });
-
-  // Свайп
-  let startX = 0;
-  dialog.addEventListener('touchstart', (ev) => { startX = ev.touches[0].clientX; }, { passive: true });
-  dialog.addEventListener('touchend', (ev) => {
-    const dx = ev.changedTouches[0].clientX - startX;
-    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
-  });
+  onSwipe(dialog, (dir) => show(current + dir));
 }

@@ -114,8 +114,9 @@ main { padding-bottom: var(--gap-section); }
 .epigraph { max-width: 980px; margin: 0 auto; padding: clamp(64px, 9vw, 104px) var(--pad) clamp(56px, 8vw, 96px); text-align: center; }
 .epigraph blockquote { margin: 0; font-family: var(--serif); font-size: clamp(28px, 3.6vw, 44px); font-style: italic; font-weight: 500; line-height: 1.22; }
 .epigraph cite { display: block; margin-top: 28px; color: var(--muted); font-size: 14px; font-style: normal; letter-spacing: .12em; text-transform: uppercase; }
-.team-photo img { width: 100%; aspect-ratio: 16 / 7.6; object-fit: cover; object-position: center 70%; }
-@media (max-width: 640px) { .team-photo img { aspect-ratio: 16 / 10; } }
+.team-photo img { width: 100%; height: auto; aspect-ratio: 16 / 7.6; object-fit: cover; object-position: center 70%; }
+/* на телефоні — фото повністю, від краю до краю, без обрізання */
+@media (max-width: 640px) { .team-photo { padding-inline: 0; } .team-photo img { aspect-ratio: auto; } }
 
 .problems { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 56px; }
 .problems > div { padding-top: 24px; border-top: 1px solid var(--ink); }
@@ -295,5 +296,69 @@ td.code { color: var(--blue); }
 .photo-lb { width: auto; padding: 56px 72px 24px; }
 .lb-photo { display: block; max-width: calc(100vw - 32px - 144px); max-height: calc(100vh - 32px - 120px); margin: 0 auto; object-fit: contain; cursor: pointer; }
 .lb-prev, .lb-next { transform: translateY(-50%); }
-@media (max-width: 640px) { .photo-lb { padding: 56px 8px 80px; } .lb-photo { max-width: calc(100vw - 48px); } .lb-prev, .lb-next { transform: none; } }
-@media (max-width: 640px) { .lightbox { padding: 56px 16px 80px; } .lb-prev, .lb-next { top: auto; bottom: 16px; } }
+/* поки відкрито перегляд, сторінка під ним не прокручується */
+html:has(dialog[open]) { overflow: hidden; }
+
+/* Телефон: перегляд на весь екран. Зверху ×, посередині фото/документ, знизу стала панель ‹ 1 з 5 › */
+@media (max-width: 640px), (max-height: 500px) {
+  .lightbox[open] {
+    display: grid; grid-template: 56px minmax(0, 1fr) 64px / 64px minmax(0, 1fr) 64px;
+    width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; inset: 0;
+  }
+  .lb-close, .lb-prev, .lb-next { position: static; transform: none; align-self: center; justify-self: center; }
+  .lb-close { grid-area: 1 / 3; }
+  .lb-prev { grid-area: 3 / 1; }
+  .lb-next { grid-area: 3 / 3; }
+  .lb-pos { grid-area: 3 / 2; align-self: center; margin: 0; font-size: 14px; }
+  .lb-photo, .lb-content { grid-area: 2 / 1 / 3 / 4; }
+  .lb-photo { width: 100%; height: 100%; max-width: none; max-height: none; padding: 0 8px; }
+  .lb-content { overflow-y: auto; overscroll-behavior: contain; gap: 24px; padding: 0 16px 24px; }
+  .lb-content .ach-full { flex-basis: 100%; max-height: 60dvh; }
+}
+/* Телефон боком: стрілки по боках фото, щоб воно було якомога більшим */
+@media (max-height: 500px) and (orientation: landscape) {
+  .lightbox[open] { grid-template: 44px minmax(0, 1fr) 32px / 64px minmax(0, 1fr) 64px; }
+  .lb-prev { grid-area: 2 / 1; }
+  .lb-next { grid-area: 2 / 3; }
+  .lb-photo, .lb-content { grid-area: 1 / 2 / 3 / 3; }
+  .lb-pos { grid-area: 3 / 2; }
+  .lb-content .ach-full { flex-basis: 50%; max-height: 80dvh; }
+}
+
+/* ---------- Телефон ---------- */
+@media (max-width: 640px) {
+  /* Викладачі й досягнення — по два в ряд, щоб не гортати нескінченну стрічку */
+  .people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
+  .person-name { margin-top: 10px; font-size: 18px; }
+  .person-role { font-size: 12px; }
+  .ach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
+  .ach-thumb { padding: 6px; }
+  .ach-meta { margin-top: 10px; font-size: 10px; letter-spacing: .06em; }
+  .ach-title { font-size: 17px; }
+  .ach-who { font-size: 12px; }
+  .ach-blank-kind { font-size: 13px; letter-spacing: .1em; }
+  .ach-blank-org { font-size: 10px; }
+
+  /* Портрет у профілі викладача/випускника стоїть сам — показуємо цілком */
+  .profile:not(.profile-compact) > img.portrait { aspect-ratio: auto; }
+
+  /* Фото в новинах — цілком, без обрізання */
+  .article .cover { max-height: none; margin-bottom: 32px; }
+  .article .gallery { gap: 12px; margin-top: 32px; }
+  .article .gallery img { aspect-ratio: auto; }
+
+  /* Таблиці дисциплін — рядки-картки замість горизонтальної прокрутки */
+  table.curriculum { min-width: 0; }
+  table.curriculum thead { display: none; }
+  table.curriculum, table.curriculum tbody { display: block; }
+  table.curriculum tr { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  table.curriculum td { padding: 0; border: 0; }
+  table.curriculum td.num { display: none; }
+  table.curriculum td:nth-child(4) { grid-column: 2; margin-top: 4px; color: var(--muted); font-size: 14px; }
+  table.curriculum td:nth-child(4):empty { display: none; }
+
+  /* Більші зони натискання */
+  .more { display: inline-block; padding-block: 10px; }
+  .footer nav ul { gap: 0 20px; }
+  .footer nav a { display: inline-block; padding-block: 8px; }
+}

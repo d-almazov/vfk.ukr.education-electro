@@ -2,6 +2,8 @@
  * Сторінка «Наші досягнення»: фільтр за типом і перегляд документа на весь екран.
  * Без JavaScript сторінка лишається робочою: усі картки видно, клік відкриває скан.
  */
+import { onSwipe } from './swipe';
+
 export function initAchievements(): void {
   const cards = [...document.querySelectorAll<HTMLElement>('.ach-grid .ach')];
   const filters = document.querySelector<HTMLElement>('.ach-filters');
@@ -34,6 +36,7 @@ export function initAchievements(): void {
     const detail = visible[current].querySelector('.ach-detail');
     content.replaceChildren(...(detail ? [...detail.cloneNode(true).childNodes] : []));
     pos.textContent = `${current + 1} з ${visible.length}`;
+    content.scrollTop = 0; // новий документ — з початку
   };
   cards.forEach((card) => {
     card.querySelector('.ach-open')?.addEventListener('click', (ev) => {
@@ -50,4 +53,5 @@ export function initAchievements(): void {
     if (ev.key === 'ArrowLeft') show(current - 1);
     if (ev.key === 'ArrowRight') show(current + 1);
   });
+  onSwipe(dialog, (dir) => show(current + dir));
 }
