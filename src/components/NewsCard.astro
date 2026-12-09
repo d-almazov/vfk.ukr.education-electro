@@ -1,5 +1,5 @@
 ---
-/** Картка новини: дата/заголовок (і анонс) ліворуч; праворуч — список подій або фото. */
+/** Картка новини: дата/заголовок (і анонс) ліворуч; праворуч — список подій, логотип партнера або фото. */
 import type { News } from '../lib/content';
 import { fmtDate } from '../lib/format';
 import { asset, url } from '../lib/paths';
@@ -17,7 +17,7 @@ const period = events.length > 1 ? `${fmtDate(first)} — ${fmtDate(last)}` : fm
   <div>
     <p class="meta">{period}</p>
     <h3><a href={href}>{title}</a></h3>
-    {partner && <Partner {...partner} />}
+    {partner && !partner.logo && <Partner {...partner} />}
     {excerpt && <p class="excerpt">{excerpt}</p>}
     {excerpt && <p><a class="more" href={href}>Читати далі →</a></p>}
   </div>
@@ -30,6 +30,10 @@ const period = events.length > 1 ? `${fmtDate(first)} — ${fmtDate(last)}` : fm
         </li>
       ))}
     </ul>
+  ) : partner?.logo ? (
+    <a class="news-partner" href={href} tabindex="-1" aria-hidden="true">
+      <img src={asset(partner.logo)} alt="" loading="lazy">
+    </a>
   ) : image && (
     <a class="news-photo" href={href} tabindex="-1" aria-hidden="true">
       <img src={asset(image)} alt="" loading="lazy">
