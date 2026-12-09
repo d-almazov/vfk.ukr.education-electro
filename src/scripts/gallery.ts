@@ -26,7 +26,7 @@ export function initGallery(): void {
   };
 
   for (const group of groups) {
-    const set = [...group.querySelectorAll<HTMLAnchorElement>('a:has(> img)')];
+    const set = [...group.querySelectorAll<HTMLAnchorElement>('a:has(> img):not(.partner)')];
     set.forEach((a, i) => a.addEventListener('click', (ev) => {
       ev.preventDefault();
       links = set;
