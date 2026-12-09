@@ -147,6 +147,8 @@ main { padding-bottom: var(--gap-section); }
 .profile:first-child { border-top-color: var(--ink); }
 .profile-narrow { --aside: 220px; }
 .profile-meta { --aside: 200px; }
+.profile-meta .prose { margin-top: 28px; }
+.profile-meta .prose + p { margin-top: 16px; }
 .profile-compact { --aside: 96px; gap: 32px; padding-block: 40px; }
 .profile h2 { font-size: clamp(30px, 3.2vw, 40px); }
 .profile-compact h2 { font-size: clamp(26px, 2.8vw, 34px); }
