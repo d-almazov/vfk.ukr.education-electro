@@ -1,0 +1,20 @@
+---
+/**
+ * Компанія-партнер: логотип (або назва, якщо логотипа немає) і адреса сайту з посиланням.
+ * label — необов'язковий підпис перед логотипом, напр. «Партнер».
+ */
+import { asset, isExternal } from '../lib/paths';
+interface Props { name: string; url?: string; logo?: string; label?: string }
+const { name, url, logo, label } = Astro.props;
+const external = Boolean(url && isExternal(url));
+const host = external ? new URL(url!).hostname.replace(/^www\./, '') : '';
+const Tag = url ? 'a' : 'div';
+const linkProps = url
+  ? { href: asset(url), ...(external ? { target: '_blank', rel: 'noopener', 'data-astro-prefetch': 'false' } : {}) }
+  : {};
+---
+<Tag class="partner" {...linkProps}>
+  {label && <span class="partner-label">{label}</span>}
+  {logo ? <img src={asset(logo)} alt={name} height="26"> : <span class="partner-name">{name}</span>}
+  {host && <span class="partner-site">{host} <span aria-hidden="true">↗</span></span>}
+</Tag>

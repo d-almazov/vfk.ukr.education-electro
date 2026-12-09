@@ -41,6 +41,15 @@ collections:
       - { label: Фото (необов'язково), name: image, widget: image, required: false }
       - { label: Короткий анонс для картки (необов'язково), name: excerpt, widget: text, required: false }
       - { label: Ще фото (необов'язково), name: gallery, widget: image, multiple: true, required: false }
+      - label: Партнер (необов'язково)
+        name: partner
+        widget: object
+        required: false
+        hint: Компанія чи організація — її логотип і назва з посиланням з'являться в картці новини
+        fields:
+          - { label: Назва, name: name, widget: string }
+          - { label: Сайт, name: url, widget: string, required: false }
+          - { label: Логотип, name: logo, widget: image, required: false }
       - label: Список подій (необов'язково)
         name: events
         widget: list

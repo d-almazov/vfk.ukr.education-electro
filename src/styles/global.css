@@ -225,6 +225,13 @@ td.code { color: var(--blue); }
 .events .when { flex: none; width: 112px; color: var(--blue); }
 .events .who { color: var(--muted); }
 .article .prose, .article .events { max-width: 860px; margin-inline: auto; }
+.partner { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 16px; color: var(--ink); text-decoration: none; }
+.partner img { display: block; height: 26px; width: auto; }
+.partner-name { font-family: var(--serif); font-size: 20px; font-weight: 600; }
+.partner-site { color: var(--muted); font-size: 13px; }
+.partner-label { color: var(--blue); font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+a.partner:hover .partner-site { color: var(--blue); }
+.article > .partner, .article > a.partner { display: flex; max-width: 860px; margin: 0 auto 32px; padding: 14px 20px; border: 1px solid var(--line); background: var(--soft); cursor: pointer; }
 .card .excerpt { margin-top: 16px; color: var(--muted); line-height: 1.6; }
 .card .excerpt + p { margin-top: 16px; }
 .news-photo { display: block; }

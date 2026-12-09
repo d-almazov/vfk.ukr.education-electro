@@ -4,9 +4,10 @@ import type { News } from '../lib/content';
 import { fmtDate } from '../lib/format';
 import { asset, url } from '../lib/paths';
 import { routes } from '../lib/routes';
+import Partner from './Partner.astro';
 interface Props { entry: News }
 const { entry } = Astro.props;
-const { title, date, image, excerpt, events } = entry.data;
+const { title, date, image, excerpt, events, partner } = entry.data;
 const href = url(routes.newsItem(entry.id));
 const first = events[0]?.date ?? date;
 const last = events.at(-1)?.date ?? date;
@@ -16,6 +17,7 @@ const period = events.length > 1 ? `${fmtDate(first)} — ${fmtDate(last)}` : fm
   <div>
     <p class="meta">{period}</p>
     <h3><a href={href}>{title}</a></h3>
+    {partner && <Partner {...partner} />}
     {excerpt && <p class="excerpt">{excerpt}</p>}
     {excerpt && <p><a class="more" href={href}>Читати далі →</a></p>}
   </div>

@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import PhotoViewer from '../../components/PhotoViewer.astro';
+import Partner from '../../components/Partner.astro';
 import { getNews, type News } from '../../lib/content';
 import { asset, url } from '../../lib/paths';
 import { fmtDate } from '../../lib/format';
@@ -13,7 +14,7 @@ export async function getStaticPaths() {
 }
 interface Props { entry: News }
 const { entry } = Astro.props;
-const { title, date, image, gallery, events } = entry.data;
+const { title, date, image, gallery, events, partner } = entry.data;
 const { Content } = await render(entry);
 const hasPhotos = Boolean(image) || gallery.length > 0;
 ---
@@ -21,6 +22,7 @@ const hasPhotos = Boolean(image) || gallery.length > 0;
   <PageHead eyebrow={fmtDate(date)} title={title} />
   <div class="wrap section article" data-gallery>
     {image && <a href={asset(image)} target="_blank" rel="noopener"><img class="cover" src={asset(image)} alt=""></a>}
+    {partner && <Partner {...partner} label="Партнер" />}
     <div class="prose"><Content /></div>
     {events.length > 0 && (
       <ul class="events">
