@@ -31,7 +31,7 @@ const items = await Promise.all((await getResearch()).map(async (e) => ({ e, Bod
           {r.images.length > 0 && (
             <div class="doc-thumbs" data-gallery>
               {r.images.map((src) => (
-                <a href={asset(src)} target="_blank" rel="noopener"><img src={asset(src)} alt="" loading="lazy"></a>
+                <a href={asset(src)} target="_blank" rel="noopener" data-photo><img src={asset(src)} alt="" loading="lazy"></a>
               ))}
             </div>
           )}

@@ -1,7 +1,7 @@
 /**
  * Перегляд фото/сканів каруселлю: клік по мініатюрі відкриває її на весь екран із гортанням
  * (стрілки на екрані, ← → на клавіатурі, свайп на телефоні).
- * Кожен елемент [data-gallery] — окремий набір: гортаються лише його зображення.
+ * Кожен елемент [data-gallery] — окремий набір: гортаються лише його посилання з атрибутом data-photo.
  * Без JavaScript кожне зображення просто відкривається окремо в новій вкладці.
  */
 import { onSwipe } from './swipe';
@@ -26,7 +26,7 @@ export function initGallery(): void {
   };
 
   for (const group of groups) {
-    const set = [...group.querySelectorAll<HTMLAnchorElement>('a:has(> img):not(.partner)')];
+    const set = [...group.querySelectorAll<HTMLAnchorElement>('a[data-photo]')];
     set.forEach((a, i) => a.addEventListener('click', (ev) => {
       ev.preventDefault();
       links = set;
