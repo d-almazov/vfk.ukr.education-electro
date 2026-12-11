@@ -44,7 +44,7 @@ const scans = [a.image, ...a.images].filter(Boolean);
         {scans.length > 1 && (
           <div class="ach-scans" aria-label="Документи">
             {scans.map((src, i) => (
-              <button type="button" data-src={asset(src)} aria-pressed={String(i === 0)} aria-label={`Документ ${i + 1}`}>
+              <button type="button" data-src={asset(src)} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Документ ${i + 1}`}>
                 <img src={asset(src)} alt="" loading="lazy">
               </button>
             ))}
