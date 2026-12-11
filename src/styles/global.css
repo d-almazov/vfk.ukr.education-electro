@@ -308,6 +308,10 @@ a.partner:hover .partner-site { color: var(--blue); }
 .lb-content .ach-meta { margin-top: 0; color: #9cc3de; }
 .lb-content h2 { margin-bottom: 16px; color: #fff; font-size: clamp(26px, 3vw, 34px); line-height: 1.15; }
 .lb-content p, .lb-content .ach-body { color: var(--navy-text); }
+.lb-content .ach-scans { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.lb-content .ach-scans button { width: 88px; padding: 4px; border: 1px solid rgb(255 255 255 / .3); background: #fff; cursor: pointer; opacity: .65; }
+.lb-content .ach-scans button[aria-pressed='true'], .lb-content .ach-scans button:hover { opacity: 1; border-color: #fff; outline: 2px solid #9cc3de; }
+.lb-content .ach-scans img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
 .lb-content .ach-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .lb-content .ach-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid rgb(255 255 255 / .4); color: #fff; }
 .lb-close, .lb-prev, .lb-next { position: absolute; width: 48px; height: 48px; border: 1px solid rgb(255 255 255 / .3); background: none; color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }

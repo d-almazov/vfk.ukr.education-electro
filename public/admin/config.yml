@@ -174,6 +174,7 @@ collections:
       - { label: Організатор / платформа, name: org, widget: string, required: false, hint: "Напр.: MathWorks · Coursera" }
       - { label: Обсяг, годин, name: hours, widget: number, value_type: int, required: false }
       - { label: Скан або фото документа, name: image, widget: image, required: false, hint: "JPG; бажано до 1–2 МБ" }
+      - { label: Ще скани (напр. сертифікати інших учасників), name: images, widget: image, multiple: true, required: false }
       - { label: Документ (PDF), name: file, widget: file, required: false }
       - { label: Посилання (перевірка сертифіката або матеріали), name: link, widget: string, required: false }
       - { label: Опис, name: body, widget: markdown, required: false }

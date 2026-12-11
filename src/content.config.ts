@@ -92,6 +92,7 @@ const achievements = defineCollection({
     org: text, // організатор / платформа
     hours: textOrNumber,
     image: text, // скан або фото документа
+    images: list(z.string()), // ще скани, напр. сертифікати інших учасників того самого заходу
     file: text, // PDF документа
     link: text, // сторінка перевірки сертифіката або матеріали
   }),

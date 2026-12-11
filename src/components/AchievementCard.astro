@@ -15,6 +15,8 @@ const source = training ? a.org.split(' · ')[0] : a.type;
 const meta = [source, a.date.label].filter(Boolean).join(' · ');
 const who = training ? '' : a.participants;
 const { Content } = await render(entry);
+// усі скани запису: головний + додаткові (перемикаються мініатюрами в перегляді)
+const scans = [a.image, ...a.images].filter(Boolean);
 ---
 <article class="ach" data-type={a.type}>
   <a class="ach-open" href={href ?? (a.image ? asset(a.image) : a.link || undefined)} data-index={index} aria-label={`Переглянути: ${a.title}`}>
@@ -39,6 +41,15 @@ const { Content } = await render(entry);
         {a.org && <p>{a.org}{a.hours && ` · ${a.hours} год`}</p>}
         {a.participants && <p>{training ? '' : 'Учасники: '}{a.participants}</p>}
         <div class="ach-body"><Content /></div>
+        {scans.length > 1 && (
+          <div class="ach-scans" aria-label="Документи">
+            {scans.map((src, i) => (
+              <button type="button" data-src={asset(src)} aria-pressed={String(i === 0)} aria-label={`Документ ${i + 1}`}>
+                <img src={asset(src)} alt="" loading="lazy">
+              </button>
+            ))}
+          </div>
+        )}
         <p class="ach-links">
           {a.link && <a href={asset(a.link)} target="_blank" rel="noopener" data-astro-prefetch="false">{training ? 'Перевірити сертифікат' : /doi\.org/.test(a.link) ? 'Стаття за DOI' : 'Відкрити матеріали'} ↗</a>}
           {a.file && <a href={asset(a.file)} target="_blank" rel="noopener" data-astro-prefetch="false">Документ (PDF) ↗</a>}

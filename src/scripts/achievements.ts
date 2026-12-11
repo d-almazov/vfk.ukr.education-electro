@@ -45,6 +45,14 @@ export function initAchievements(): void {
       dialog.showModal();
     });
   });
+  // Кілька документів в одному записі: мініатюра підставляє скан у велике зображення
+  content.addEventListener('click', (ev) => {
+    const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>('.ach-scans button');
+    const full = content.querySelector<HTMLImageElement>('img.ach-full');
+    if (!btn || !full || !btn.dataset.src) return;
+    full.src = btn.dataset.src;
+    content.querySelectorAll('.ach-scans button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+  });
   dialog.querySelector('.lb-close')?.addEventListener('click', () => dialog.close());
   dialog.querySelector('.lb-prev')?.addEventListener('click', () => show(current - 1));
   dialog.querySelector('.lb-next')?.addEventListener('click', () => show(current + 1));
