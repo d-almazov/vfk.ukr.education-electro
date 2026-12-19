@@ -6,7 +6,8 @@ import PhotoViewer from '../../components/PhotoViewer.astro';
 import Partner from '../../components/Partner.astro';
 import { getNews, type News } from '../../lib/content';
 import { asset, url } from '../../lib/paths';
-import { fmtDate } from '../../lib/format';
+import { fmtDate, summary } from '../../lib/format';
+import { site } from '../../lib/settings';
 import { routes } from '../../lib/routes';
 
 export async function getStaticPaths() {
@@ -14,14 +15,27 @@ export async function getStaticPaths() {
 }
 interface Props { entry: News }
 const { entry } = Astro.props;
-const { title, date, image, gallery, events, partner } = entry.data;
+const { title, date, image, excerpt, gallery, events, partner } = entry.data;
+const description = excerpt || summary(entry.body) || `${fmtDate(date)} — ${title}`;
+const pageUrl = new URL(url(routes.newsItem(entry.id)), Astro.site).href;
+const articleLd = {
+  '@type': 'NewsArticle',
+  headline: title,
+  description,
+  datePublished: date.toISOString(),
+  inLanguage: 'uk',
+  mainEntityOfPage: pageUrl,
+  ...(image ? { image: [new URL(asset(image), Astro.site).href] } : {}),
+  author: { '@type': 'Organization', name: site.title },
+  publisher: { '@id': `${new URL(url('/'), Astro.site).href}#org` },
+};
 const { Content } = await render(entry);
 const hasPhotos = Boolean(image) || gallery.length > 0;
 ---
-<Base title={title} description={`${fmtDate(date)} — ${title}`}>
+<Base title={title} description={description} image={image || undefined} published={date} jsonLd={[articleLd]}>
   <PageHead eyebrow={fmtDate(date)} title={title} />
   <div class="wrap section article" data-gallery>
-    {image && <a href={asset(image)} target="_blank" rel="noopener" data-photo><img class="cover" src={asset(image)} alt=""></a>}
+    {image && <a href={asset(image)} target="_blank" rel="noopener" data-photo><img class="cover" src={asset(image)} alt={title}></a>}
     {partner && <Partner {...partner} label="Партнер" />}
     <div class="prose"><Content /></div>
     {events.length > 0 && (
@@ -36,8 +50,8 @@ const hasPhotos = Boolean(image) || gallery.length > 0;
     )}
     {gallery.length > 0 && (
       <div class="gallery">
-        {gallery.map((src) => (
-          <a href={asset(src)} target="_blank" rel="noopener" data-photo><img src={asset(src)} alt="" loading="lazy"></a>
+        {gallery.map((src, i) => (
+          <a href={asset(src)} target="_blank" rel="noopener" data-photo><img src={asset(src)} alt={`${title} — фото ${i + 2}`} loading="lazy"></a>
         ))}
       </div>
     )}

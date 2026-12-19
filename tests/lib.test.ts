@@ -1,7 +1,7 @@
 /** Модульні тести чистих функцій: `npm test`. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fmtDate, initials } from '../src/lib/format.ts';
+import { fmtDate, initials, summary } from '../src/lib/format.ts';
 import { highlight, queryWords, search, snippet, type SearchEntry } from '../src/lib/search.ts';
 
 test('fmtDate: ДД.ММ.РРРР', () => {
@@ -41,4 +41,12 @@ test('highlight екранує HTML', () => {
 test('snippet: уривок довкола збігу', () => {
   const s = snippet('x'.repeat(300) + ' електропривод ' + 'y'.repeat(300), ['електропривод']);
   assert.ok(s.startsWith('…') && s.includes('електропривод') && s.endsWith('…'));
+});
+
+test('summary: опис для пошуковиків без markdown-розмітки', () => {
+  assert.equal(summary('Компанія [**Binariks**](https://binariks.com/) подарувала\n\n- три ноутбуки'), 'Компанія Binariks подарувала три ноутбуки');
+  assert.equal(summary('## Заголовок\nТекст'), 'Заголовок Текст');
+  const long = summary('слово '.repeat(100), 40);
+  assert.ok(long.length <= 40 && long.endsWith('…'));
+  assert.equal(summary(undefined), '');
 });

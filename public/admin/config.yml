@@ -258,6 +258,7 @@ collections:
           - { label: Коледж, name: college, widget: string }
           - { label: Контактна пошта, name: email, widget: string, required: false }
           - { label: Опис сайту для пошукових систем, name: description, widget: text }
+          - { label: Код підтвердження Google Search Console, name: google_verification, widget: string, required: false, hint: "Лише значення content з мітки <meta name=google-site-verification …>" }
       - name: plan
         label: План роботи — загальне
         file: src/content/settings/plan.json

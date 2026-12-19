@@ -18,6 +18,7 @@ export const site = z.object({
   college: z.string(),
   email: text,
   description: z.string(),
+  google_verification: text, // код з Google Search Console (мітка HTML)
 }).parse(siteJson);
 
 export const home = z.object({

@@ -4,7 +4,7 @@ import PageHead from '../../components/PageHead.astro';
 import { url } from '../../lib/paths';
 import { routes } from '../../lib/routes';
 ---
-<Base title="Пошук по сайту" description="Пошук по сайту циклової комісії електричних дисциплін.">
+<Base title="Пошук по сайту" description="Пошук по сайту циклової комісії електричних дисциплін." noindex>
   <PageHead eyebrow="Пошук" title="Пошук по сайту">
     <form class="search-big" role="search" action={url(routes.search)} method="get">
       <label class="sr-only" for="q">Пошуковий запит</label>
